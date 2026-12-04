@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 /**
@@ -174,4 +173,15 @@ abstract class BaseHandler implements SessionHandlerInterface
 
         return false;
     }
+
+   public function create_sid(): string
+    {
+        return session_create_id();
+    }
+
+    public function validateId(string $id): bool
+    {
+        return true;
+    }
+
 }
