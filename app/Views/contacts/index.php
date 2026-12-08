@@ -2,10 +2,18 @@
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
-    <title>Senarai Kenalan</title>
+    <title>Tambah Pengguna</title>
 </head>
 <body>
-    <h2>Senarai Kenalan</h2>
+    <span><strong>TAMBAH PENGGUNA</strong></span>
+
+    <p>
+        <a href="<?= site_url('contacts') ?>">Tambah Pengguna</a> |
+        <a href="<?= site_url('users') ?>">Senarai Pengguna</a> |
+        <a href="<?= site_url('logout') ?>">Log Keluar</a>
+    </p>
+
+    <h2>Tambah Pengguna</h2>
 
     <?php if (session()->getFlashdata('message')): ?>
         <p style="color: green;"><?= esc(session()->getFlashdata('message')) ?></p>
@@ -26,38 +34,10 @@
         <input type="text" name="name" placeholder="Nama" value="<?= old('name') ?>">
         <input type="email" name="email" placeholder="Emel" value="<?= old('email') ?>">
         <input type="text" name="phone" placeholder="No. Telefon" value="<?= old('phone') ?>">
+        <br><br>
         <button type="submit">Simpan</button>
     </form>
-
-    <hr>
-
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Nama</th>
-                <th>Emel</th>
-                <th>Telefon</th>
-                <th>Tindakan</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($contacts as $i => $row): ?>
-                <tr>
-                    <td><?= $i + 1 ?></td>
-                    <td><?= esc($row['name']) ?></td>
-                    <td><?= esc($row['email']) ?></td>
-                    <td><?= esc($row['phone']) ?></td>
-                    <td>
-                        <a href="<?= site_url('contacts/edit/' . $row['id']) ?>">Edit</a>
-                        <form action="<?= site_url('contacts/delete/' . $row['id']) ?>" method="post" style="display:inline;">
-                            <?= csrf_field() ?>
-                            <button type="submit" onclick="return confirm('Padam kenalan ini?')">Padam</button>
-                        </form>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+    <br>
+    <a href="<?= site_url('login') ?>"><button type="button">Kembali</button></a>
 </body>
 </html>
