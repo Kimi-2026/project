@@ -26,3 +26,5 @@ $routes->group('contacts', ['filter' => 'auth'], static function ($routes) {
 $routes->get('api/contacts', 'Api\ContactApiController::index');
 
 $routes->get('users', 'UserController::index');
+
+$routes->get('audit-logs', 'AuditController::index'); // Tambahkan laluan untuk paparan audit log

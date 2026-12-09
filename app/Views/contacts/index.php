@@ -1,18 +1,16 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Pengguna</title>
-</head>
-<body>
+<?= $this->extend('layouts/main') ?>
+
+<?= $this->section('title') ?>Tambah Pengguna<?= $this->endSection() ?>
+
+<?= $this->section('back_button') ?>
+    <a href="<?= site_url('login') ?>"><button type="button">Back</button></a>
+<?= $this->endSection() ?>
+
+<?= $this->section('breadcrumb') ?>
     <span><strong>TAMBAH PENGGUNA</strong></span>
+<?= $this->endSection() ?>
 
-    <p>
-        <a href="<?= site_url('contacts') ?>">Tambah Pengguna</a> |
-        <a href="<?= site_url('users') ?>">Senarai Pengguna</a> |
-        <a href="<?= site_url('logout') ?>">Log Keluar</a>
-    </p>
-
+<?= $this->section('content') ?>
     <h2>Tambah Pengguna</h2>
 
     <?php if (session()->getFlashdata('message')): ?>
@@ -34,10 +32,7 @@
         <input type="text" name="name" placeholder="Nama" value="<?= old('name') ?>">
         <input type="email" name="email" placeholder="Emel" value="<?= old('email') ?>">
         <input type="text" name="phone" placeholder="No. Telefon" value="<?= old('phone') ?>">
-        <br><br>
+        <p><a href="<?= site_url('logout') ?>">Log Keluar</a></p>
         <button type="submit">Simpan</button>
     </form>
-    <br>
-    <a href="<?= site_url('login') ?>"><button type="button">Kembali</button></a>
-</body>
-</html>
+<?= $this->endSection() ?>

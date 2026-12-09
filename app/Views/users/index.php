@@ -1,21 +1,19 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-    <meta charset="UTF-8">
-    <title>Senarai Pengguna</title>
-</head>
-<body>
+<?= $this->extend('layouts/main') ?>
+
+<?= $this->section('title') ?>Senarai Pengguna<?= $this->endSection() ?>
+
+<?= $this->section('back_button') ?>
+    <a href="<?= site_url('contacts') ?>"><button type="button">Back</button></a>
+<?= $this->endSection() ?>
+
+<?= $this->section('breadcrumb') ?>
     <span>
         <a href="<?= site_url('contacts') ?>">TAMBAH PENGGUNA</a> &gt;
         <strong>SENARAI PENGGUNA</strong>
     </span>
+<?= $this->endSection() ?>
 
-    <p>
-        <a href="<?= site_url('contacts') ?>">Tambah Pengguna</a> |
-        <a href="<?= site_url('users') ?>">Senarai Pengguna</a> |
-        <a href="<?= site_url('logout') ?>">Log Keluar</a>
-    </p>
-
+<?= $this->section('content') ?>
     <h2>Senarai Pengguna</h2>
 
     <?php if (session()->getFlashdata('message')): ?>
@@ -44,14 +42,10 @@
                         <form action="<?= site_url('contacts/delete/' . $row['id']) ?>" method="post" style="display:inline;">
                             <?= csrf_field() ?>
                             <button type="submit" onclick="return confirm('Padam kenalan ini?')">Padam</button>
-                            
                         </form>
                     </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
-    <br>
-    <a href="<?= site_url('contacts') ?>"><button type="button">Kembali</button></a>
-</body>
-</html>
+<?= $this->endSection() ?>

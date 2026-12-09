@@ -26,6 +26,10 @@ class AuthController extends BaseController
                 'username'   => $username,
             ]);
 
+            save_audit_log('LOGIN', 'Auth', [
+                'username' => $username,
+            ]);
+
             return redirect()->to('/contacts')->with('message', 'Log masuk berjaya.');
         }
 
@@ -34,6 +38,13 @@ class AuthController extends BaseController
 
     public function logout()
     {
+        if (session()->get('isLoggedIn')) {
+            save_audit_log('LOGOUT', 'Auth', [
+                'username' => session()->get('username') ?? 'admin',
+                'status'   => 'user logged out',
+            ]);
+        }
+
         session()->destroy();
 
         return redirect()->to('/login')->with('message', 'Anda telah log keluar.');

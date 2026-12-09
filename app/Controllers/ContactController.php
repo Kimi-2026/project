@@ -28,11 +28,20 @@ class ContactController extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $model = new ContactModel();
-        $model->save([
+        $data = [
             'name'  => $this->request->getPost('name'),
             'email' => $this->request->getPost('email'),
             'phone' => $this->request->getPost('phone'),
+        ];
+
+        $model = new ContactModel();
+        $model->save($data);
+
+        save_audit_log('CREATE_CONTACT', 'Contacts', [
+            'id'    => $model->getInsertID(),
+            'name'  => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'],
         ]);
 
         return redirect()->to('/contacts')->with('message', 'Kenalan berjaya ditambah.');
@@ -62,11 +71,20 @@ class ContactController extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $model = new ContactModel();
-        $model->update($id, [
+        $data = [
             'name'  => $this->request->getPost('name'),
             'email' => $this->request->getPost('email'),
             'phone' => $this->request->getPost('phone'),
+        ];
+
+        $model = new ContactModel();
+        $model->update($id, $data);
+
+        save_audit_log('UPDATE_CONTACT', 'Contacts', [
+            'id'    => $id,
+            'name'  => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'],
         ]);
 
         return redirect()->to('/contacts')->with('message', 'Kenalan berjaya dikemas kini.');
@@ -74,8 +92,19 @@ class ContactController extends BaseController
 
     public function delete($id)
     {
-        $model = new ContactModel();
-        $model->delete($id);
+        $model   = new ContactModel();
+        $contact = $model->find($id);
+
+        if ($contact) {
+            $model->delete($id);
+
+            save_audit_log('DELETE_CONTACT', 'Contacts', [
+                'id'    => $id,
+                'name'  => $contact['name'],
+                'email' => $contact['email'],
+                'phone' => $contact['phone'],
+            ]);
+        }
 
         return redirect()->to('/contacts')->with('message', 'Kenalan berjaya dipadam.');
     }
